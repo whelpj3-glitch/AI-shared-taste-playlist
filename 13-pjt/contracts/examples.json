@@ -1,0 +1,594 @@
+{
+  "notice": "가상 계약 예시. 실제 추천·음원이 아닙니다.",
+  "signup_request": {
+    "username": "demo-user",
+    "nickname": "A",
+    "password1": "replace-with-password",
+    "password2": "replace-with-password"
+  },
+  "auth_response": {
+    "key": "example-not-a-real-token"
+  },
+  "group_response": {
+    "id": 1,
+    "name": "함께 듣기",
+    "invite_code": "example-code",
+    "members": [
+      {
+        "user_id": 1,
+        "nickname": "A",
+        "tracks": [
+          {
+            "id": 1,
+            "title": "Demo Track 01",
+            "artist": "Demo Artist",
+            "album": "Skeleton Demo",
+            "genre": "pop",
+            "cover_url": "",
+            "preview_url": "",
+            "youtube_id": "",
+            "tags": [
+              "차분"
+            ],
+            "energy": null,
+            "valence": null,
+            "tempo": null
+          },
+          {
+            "id": 2,
+            "title": "Demo Track 02",
+            "artist": "Demo Artist",
+            "album": "Skeleton Demo",
+            "genre": "pop",
+            "cover_url": "",
+            "preview_url": "",
+            "youtube_id": "",
+            "tags": [
+              "차분"
+            ],
+            "energy": null,
+            "valence": null,
+            "tempo": null
+          },
+          {
+            "id": 3,
+            "title": "Demo Track 03",
+            "artist": "Demo Artist",
+            "album": "Skeleton Demo",
+            "genre": "pop",
+            "cover_url": "",
+            "preview_url": "",
+            "youtube_id": "",
+            "tags": [
+              "차분"
+            ],
+            "energy": null,
+            "valence": null,
+            "tempo": null
+          }
+        ]
+      },
+      {
+        "user_id": 2,
+        "nickname": "B",
+        "tracks": [
+          {
+            "id": 4,
+            "title": "Demo Track 04",
+            "artist": "Demo Artist",
+            "album": "Skeleton Demo",
+            "genre": "pop",
+            "cover_url": "",
+            "preview_url": "",
+            "youtube_id": "",
+            "tags": [
+              "차분"
+            ],
+            "energy": null,
+            "valence": null,
+            "tempo": null
+          },
+          {
+            "id": 5,
+            "title": "Demo Track 05",
+            "artist": "Demo Artist",
+            "album": "Skeleton Demo",
+            "genre": "pop",
+            "cover_url": "",
+            "preview_url": "",
+            "youtube_id": "",
+            "tags": [
+              "차분"
+            ],
+            "energy": null,
+            "valence": null,
+            "tempo": null
+          },
+          {
+            "id": 6,
+            "title": "Demo Track 06",
+            "artist": "Demo Artist",
+            "album": "Skeleton Demo",
+            "genre": "pop",
+            "cover_url": "",
+            "preview_url": "",
+            "youtube_id": "",
+            "tags": [
+              "차분"
+            ],
+            "energy": null,
+            "valence": null,
+            "tempo": null
+          }
+        ]
+      }
+    ]
+  },
+  "recommendation_request": {
+    "mood_text": "비 오는 밤 드라이브",
+    "tags": [
+      "차분"
+    ]
+  },
+  "recommendation_response": {
+    "playlist_id": 1,
+    "mood_tags": [
+      "차분"
+    ],
+    "member_ratio": [
+      {
+        "user_id": 1,
+        "nickname": "A",
+        "ratio": 0.5
+      },
+      {
+        "user_id": 2,
+        "nickname": "B",
+        "ratio": 0.5
+      }
+    ],
+    "fallback": true,
+    "tracks": [
+      {
+        "track": {
+          "id": 1,
+          "title": "Demo Track 01",
+          "artist": "Demo Artist",
+          "album": "Skeleton Demo",
+          "genre": "pop",
+          "cover_url": "",
+          "preview_url": "",
+          "youtube_id": "",
+          "tags": [
+            "차분"
+          ],
+          "energy": null,
+          "valence": null,
+          "tempo": null
+        },
+        "reason": "데모: 분위기와 취향을 반영할 자리",
+        "contributors": [
+          1
+        ]
+      },
+      {
+        "track": {
+          "id": 2,
+          "title": "Demo Track 02",
+          "artist": "Demo Artist",
+          "album": "Skeleton Demo",
+          "genre": "pop",
+          "cover_url": "",
+          "preview_url": "",
+          "youtube_id": "",
+          "tags": [
+            "차분"
+          ],
+          "energy": null,
+          "valence": null,
+          "tempo": null
+        },
+        "reason": "데모: 분위기와 취향을 반영할 자리",
+        "contributors": [
+          2
+        ]
+      },
+      {
+        "track": {
+          "id": 3,
+          "title": "Demo Track 03",
+          "artist": "Demo Artist",
+          "album": "Skeleton Demo",
+          "genre": "pop",
+          "cover_url": "",
+          "preview_url": "",
+          "youtube_id": "",
+          "tags": [
+            "차분"
+          ],
+          "energy": null,
+          "valence": null,
+          "tempo": null
+        },
+        "reason": "데모: 분위기와 취향을 반영할 자리",
+        "contributors": [
+          1
+        ]
+      },
+      {
+        "track": {
+          "id": 4,
+          "title": "Demo Track 04",
+          "artist": "Demo Artist",
+          "album": "Skeleton Demo",
+          "genre": "pop",
+          "cover_url": "",
+          "preview_url": "",
+          "youtube_id": "",
+          "tags": [
+            "차분"
+          ],
+          "energy": null,
+          "valence": null,
+          "tempo": null
+        },
+        "reason": "데모: 분위기와 취향을 반영할 자리",
+        "contributors": [
+          2
+        ]
+      },
+      {
+        "track": {
+          "id": 5,
+          "title": "Demo Track 05",
+          "artist": "Demo Artist",
+          "album": "Skeleton Demo",
+          "genre": "pop",
+          "cover_url": "",
+          "preview_url": "",
+          "youtube_id": "",
+          "tags": [
+            "차분"
+          ],
+          "energy": null,
+          "valence": null,
+          "tempo": null
+        },
+        "reason": "데모: 분위기와 취향을 반영할 자리",
+        "contributors": [
+          1
+        ]
+      },
+      {
+        "track": {
+          "id": 6,
+          "title": "Demo Track 06",
+          "artist": "Demo Artist",
+          "album": "Skeleton Demo",
+          "genre": "pop",
+          "cover_url": "",
+          "preview_url": "",
+          "youtube_id": "",
+          "tags": [
+            "차분"
+          ],
+          "energy": null,
+          "valence": null,
+          "tempo": null
+        },
+        "reason": "데모: 분위기와 취향을 반영할 자리",
+        "contributors": [
+          2
+        ]
+      },
+      {
+        "track": {
+          "id": 7,
+          "title": "Demo Track 07",
+          "artist": "Demo Artist",
+          "album": "Skeleton Demo",
+          "genre": "pop",
+          "cover_url": "",
+          "preview_url": "",
+          "youtube_id": "",
+          "tags": [
+            "차분"
+          ],
+          "energy": null,
+          "valence": null,
+          "tempo": null
+        },
+        "reason": "데모: 분위기와 취향을 반영할 자리",
+        "contributors": [
+          1
+        ]
+      },
+      {
+        "track": {
+          "id": 8,
+          "title": "Demo Track 08",
+          "artist": "Demo Artist",
+          "album": "Skeleton Demo",
+          "genre": "pop",
+          "cover_url": "",
+          "preview_url": "",
+          "youtube_id": "",
+          "tags": [
+            "차분"
+          ],
+          "energy": null,
+          "valence": null,
+          "tempo": null
+        },
+        "reason": "데모: 분위기와 취향을 반영할 자리",
+        "contributors": [
+          2
+        ]
+      },
+      {
+        "track": {
+          "id": 9,
+          "title": "Demo Track 09",
+          "artist": "Demo Artist",
+          "album": "Skeleton Demo",
+          "genre": "pop",
+          "cover_url": "",
+          "preview_url": "",
+          "youtube_id": "",
+          "tags": [
+            "차분"
+          ],
+          "energy": null,
+          "valence": null,
+          "tempo": null
+        },
+        "reason": "데모: 분위기와 취향을 반영할 자리",
+        "contributors": [
+          1
+        ]
+      },
+      {
+        "track": {
+          "id": 10,
+          "title": "Demo Track 10",
+          "artist": "Demo Artist",
+          "album": "Skeleton Demo",
+          "genre": "pop",
+          "cover_url": "",
+          "preview_url": "",
+          "youtube_id": "",
+          "tags": [
+            "차분"
+          ],
+          "energy": null,
+          "valence": null,
+          "tempo": null
+        },
+        "reason": "데모: 분위기와 취향을 반영할 자리",
+        "contributors": [
+          2
+        ]
+      },
+      {
+        "track": {
+          "id": 11,
+          "title": "Demo Track 11",
+          "artist": "Demo Artist",
+          "album": "Skeleton Demo",
+          "genre": "pop",
+          "cover_url": "",
+          "preview_url": "",
+          "youtube_id": "",
+          "tags": [
+            "차분"
+          ],
+          "energy": null,
+          "valence": null,
+          "tempo": null
+        },
+        "reason": "데모: 분위기와 취향을 반영할 자리",
+        "contributors": [
+          1
+        ]
+      },
+      {
+        "track": {
+          "id": 12,
+          "title": "Demo Track 12",
+          "artist": "Demo Artist",
+          "album": "Skeleton Demo",
+          "genre": "pop",
+          "cover_url": "",
+          "preview_url": "",
+          "youtube_id": "",
+          "tags": [
+            "차분"
+          ],
+          "energy": null,
+          "valence": null,
+          "tempo": null
+        },
+        "reason": "데모: 분위기와 취향을 반영할 자리",
+        "contributors": [
+          2
+        ]
+      },
+      {
+        "track": {
+          "id": 13,
+          "title": "Demo Track 13",
+          "artist": "Demo Artist",
+          "album": "Skeleton Demo",
+          "genre": "pop",
+          "cover_url": "",
+          "preview_url": "",
+          "youtube_id": "",
+          "tags": [
+            "차분"
+          ],
+          "energy": null,
+          "valence": null,
+          "tempo": null
+        },
+        "reason": "데모: 분위기와 취향을 반영할 자리",
+        "contributors": [
+          1
+        ]
+      },
+      {
+        "track": {
+          "id": 14,
+          "title": "Demo Track 14",
+          "artist": "Demo Artist",
+          "album": "Skeleton Demo",
+          "genre": "pop",
+          "cover_url": "",
+          "preview_url": "",
+          "youtube_id": "",
+          "tags": [
+            "차분"
+          ],
+          "energy": null,
+          "valence": null,
+          "tempo": null
+        },
+        "reason": "데모: 분위기와 취향을 반영할 자리",
+        "contributors": [
+          2
+        ]
+      },
+      {
+        "track": {
+          "id": 15,
+          "title": "Demo Track 15",
+          "artist": "Demo Artist",
+          "album": "Skeleton Demo",
+          "genre": "pop",
+          "cover_url": "",
+          "preview_url": "",
+          "youtube_id": "",
+          "tags": [
+            "차분"
+          ],
+          "energy": null,
+          "valence": null,
+          "tempo": null
+        },
+        "reason": "데모: 분위기와 취향을 반영할 자리",
+        "contributors": [
+          1
+        ]
+      },
+      {
+        "track": {
+          "id": 16,
+          "title": "Demo Track 16",
+          "artist": "Demo Artist",
+          "album": "Skeleton Demo",
+          "genre": "pop",
+          "cover_url": "",
+          "preview_url": "",
+          "youtube_id": "",
+          "tags": [
+            "차분"
+          ],
+          "energy": null,
+          "valence": null,
+          "tempo": null
+        },
+        "reason": "데모: 분위기와 취향을 반영할 자리",
+        "contributors": [
+          2
+        ]
+      },
+      {
+        "track": {
+          "id": 17,
+          "title": "Demo Track 17",
+          "artist": "Demo Artist",
+          "album": "Skeleton Demo",
+          "genre": "pop",
+          "cover_url": "",
+          "preview_url": "",
+          "youtube_id": "",
+          "tags": [
+            "차분"
+          ],
+          "energy": null,
+          "valence": null,
+          "tempo": null
+        },
+        "reason": "데모: 분위기와 취향을 반영할 자리",
+        "contributors": [
+          1
+        ]
+      },
+      {
+        "track": {
+          "id": 18,
+          "title": "Demo Track 18",
+          "artist": "Demo Artist",
+          "album": "Skeleton Demo",
+          "genre": "pop",
+          "cover_url": "",
+          "preview_url": "",
+          "youtube_id": "",
+          "tags": [
+            "차분"
+          ],
+          "energy": null,
+          "valence": null,
+          "tempo": null
+        },
+        "reason": "데모: 분위기와 취향을 반영할 자리",
+        "contributors": [
+          2
+        ]
+      },
+      {
+        "track": {
+          "id": 19,
+          "title": "Demo Track 19",
+          "artist": "Demo Artist",
+          "album": "Skeleton Demo",
+          "genre": "pop",
+          "cover_url": "",
+          "preview_url": "",
+          "youtube_id": "",
+          "tags": [
+            "차분"
+          ],
+          "energy": null,
+          "valence": null,
+          "tempo": null
+        },
+        "reason": "데모: 분위기와 취향을 반영할 자리",
+        "contributors": [
+          1
+        ]
+      },
+      {
+        "track": {
+          "id": 20,
+          "title": "Demo Track 20",
+          "artist": "Demo Artist",
+          "album": "Skeleton Demo",
+          "genre": "pop",
+          "cover_url": "",
+          "preview_url": "",
+          "youtube_id": "",
+          "tags": [
+            "차분"
+          ],
+          "energy": null,
+          "valence": null,
+          "tempo": null
+        },
+        "reason": "데모: 분위기와 취향을 반영할 자리",
+        "contributors": [
+          2
+        ]
+      }
+    ]
+  }
+}

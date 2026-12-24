@@ -4,7 +4,7 @@ from .models import Playlist, PlaylistTrack
 
 @transaction.atomic
 def save_recommendation(*, owner, group_id, title, mood_text, tag_ids, entries):
-    # 호출자는 그룹 멤버십, DB 내 track/tag ID, 20곡을 검증한 뒤 전달합니다.
+    # 호출자는 그룹 멤버십, DB 내 track/tag ID, 최대 20곡을 검증한 뒤 전달합니다.
     playlist = Playlist.objects.create(owner=owner, group_id=group_id, title=title, mood_text=mood_text)
     playlist.mood_tags.set(tag_ids)
     PlaylistTrack.objects.bulk_create([

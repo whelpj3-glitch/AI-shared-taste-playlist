@@ -22,9 +22,18 @@ class SignupSerializer(serializers.ModelSerializer):
         password = validated_data.pop('password1')
         return User.objects.create_user(password=password, **validated_data)
 
+class GoogleLoginSerializer(serializers.Serializer):
+    credential = serializers.CharField(max_length=4096)
+
 class MeSerializer(serializers.ModelSerializer):
     favorite_genres = serializers.ListField(child=serializers.CharField(max_length=50), min_length=1, max_length=3, required=False)
     class Meta:
         model = User
-        fields = ['id', 'username', 'nickname', 'favorite_genres']
+        fields = ['id', 'username', 'nickname', 'favorite_genres', 'design_theme', 'design_style', 'playlist_view']
         read_only_fields = ['id', 'username']
+
+    def update(self, instance, validated_data):
+        for field, value in validated_data.items():
+            setattr(instance, field, value)
+        instance.save(update_fields=validated_data.keys())
+        return instance

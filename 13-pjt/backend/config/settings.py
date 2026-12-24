@@ -27,7 +27,21 @@ MIDDLEWARE = [
 ]
 ROOT_URLCONF = 'config.urls'
 WSGI_APPLICATION = 'config.wsgi.application'
-DATABASES = {'default': {'ENGINE': 'django.db.backends.sqlite3', 'NAME': BASE_DIR / 'db.sqlite3'}}
+DATABASES = {'default': {
+    'ENGINE': 'django.db.backends.sqlite3',
+    'NAME': os.getenv('DJANGO_DB_PATH') or BASE_DIR / 'db.sqlite3',
+    # 여러 명이 동시에 저장하면 'database is locked'로 실패하므로, 저장 차례를 먼저 잡고 최대 20초 기다림
+    'OPTIONS': {'transaction_mode': 'IMMEDIATE', 'timeout': 20},
+}}
+CACHES = {
+    'default': {'BACKEND': 'django.core.cache.backends.locmem.LocMemCache'},
+    # 유튜브 검색은 하루 100회뿐이라, 서버를 다시 켜도 찾은 영상을 잊지 않게 파일에 둠
+    'youtube': {
+        'BACKEND': 'django.core.cache.backends.filebased.FileBasedCache',
+        'LOCATION': BASE_DIR / '.cache' / 'youtube',
+        'OPTIONS': {'MAX_ENTRIES': 5000},
+    },
+}
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 LANGUAGE_CODE = 'ko-kr'
 TIME_ZONE = 'Asia/Seoul'
@@ -49,6 +63,14 @@ REST_FRAMEWORK = {
 AUTH_USER_MODEL = 'accounts.User'
 REST_AUTH = {'SESSION_LOGIN': False, 'USE_JWT': False, 'USER_DETAILS_SERIALIZER': 'apps.accounts.serializers.MeSerializer'}
 CORS_ALLOWED_ORIGINS = os.getenv('CORS_ALLOWED_ORIGINS', 'http://127.0.0.1:5173,http://localhost:5173').split(',')
+# 외부 API. 값은 backend/.env에만 넣고 코드에서는 django.conf.settings로 읽습니다. iTunes·Kaggle은 키가 없습니다.
+JAMENDO_CLIENT_ID = os.getenv('JAMENDO_CLIENT_ID', '')
+GENIUS_ACCESS_TOKEN = os.getenv('GENIUS_ACCESS_TOKEN', '').strip()
+YOUTUBE_API_KEY = os.getenv('YOUTUBE_API_KEY', '')
+GMS_API_KEY = os.getenv('GMS_API_KEY', '')
+GMS_BASE_URL = os.getenv('GMS_BASE_URL', '')
+GMS_MODEL = os.getenv('GMS_MODEL', '')
+GOOGLE_CLIENT_ID = os.getenv('GOOGLE_CLIENT_ID', '').strip()  # 구글 로그인 (F01). 비밀키가 아님
 STATIC_URL = 'static/'
 TEMPLATES = [{'BACKEND': 'django.template.backends.django.DjangoTemplates', 'APP_DIRS': True, 'OPTIONS': {'context_processors': [
     'django.template.context_processors.request', 'django.contrib.auth.context_processors.auth', 'django.contrib.messages.context_processors.messages',

@@ -8,7 +8,10 @@ http.interceptors.request.use(config => {
   return config
 })
 http.interceptors.response.use(r => r, e => {
-  if (e.response?.status === 401) useAccountsStore(pinia).clear()
+  const accounts = useAccountsStore(pinia)
+  if (e.response?.status === 401 && accounts.key && e.config?.headers?.Authorization === `Token ${accounts.key}`) {
+    accounts.clear()
+  }
   return Promise.reject(e)
 })
 export function errorMessage(error) {

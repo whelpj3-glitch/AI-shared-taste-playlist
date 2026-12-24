@@ -1,0 +1,304 @@
+[
+  {
+    "model": "accounts.user",
+    "fields": {
+      "username": "community_sample_1",
+      "nickname": "샘플 사용자 1",
+      "password": "!",
+      "is_active": false,
+      "favorite_genres": [
+        "k-pop"
+      ]
+    }
+  },
+  {
+    "model": "accounts.user",
+    "fields": {
+      "username": "community_sample_2",
+      "nickname": "샘플 사용자 2",
+      "password": "!",
+      "is_active": false,
+      "favorite_genres": [
+        "pop"
+      ]
+    }
+  },
+  {
+    "model": "accounts.user",
+    "fields": {
+      "username": "community_sample_3",
+      "nickname": "샘플 사용자 3",
+      "password": "!",
+      "is_active": false,
+      "favorite_genres": [
+        "classical"
+      ]
+    }
+  },
+  {
+    "model": "community.playlist",
+    "pk": 9001,
+    "fields": {
+      "title": "당직실 졸음 퇴치반",
+      "owner": [
+        "community_sample_1"
+      ],
+      "group": null,
+      "mood_text": "야간 당직 서는 중인데 잠 깨는 노래",
+      "mood_tags": [
+        2,
+        9
+      ],
+      "is_public": true,
+      "like_users": [
+        [
+          "community_sample_2"
+        ],
+        [
+          "community_sample_3"
+        ]
+      ],
+      "created_at": "2026-12-23T00:00:00Z"
+    }
+  },
+  {
+    "model": "community.playlisttrack",
+    "pk": 9001,
+    "fields": {
+      "playlist": 9001,
+      "track": 142,
+      "order": 1,
+      "reason": "밝은 리듬으로 처진 새벽 분위기를 바꿔 줘요.",
+      "contributors": []
+    }
+  },
+  {
+    "model": "community.playlisttrack",
+    "pk": 9002,
+    "fields": {
+      "playlist": 9001,
+      "track": 110,
+      "order": 2,
+      "reason": "긴 밤을 힘차게 건너게 해 주는 곡이에요.",
+      "contributors": []
+    }
+  },
+  {
+    "model": "community.playlisttrack",
+    "pk": 9003,
+    "fields": {
+      "playlist": 9001,
+      "track": 822,
+      "order": 3,
+      "reason": "가벼운 후렴이 피곤한 순간을 밝게 해 줘요.",
+      "contributors": []
+    }
+  },
+  {
+    "model": "community.playlisttrack",
+    "pk": 9004,
+    "fields": {
+      "playlist": 9001,
+      "track": 1151,
+      "order": 4,
+      "reason": "한밤의 도시와 잘 어울려요.",
+      "contributors": []
+    }
+  },
+  {
+    "model": "community.playlisttrack",
+    "pk": 9005,
+    "fields": {
+      "playlist": 9001,
+      "track": 1718,
+      "order": 5,
+      "reason": "강한 비트가 정신을 깨워 줘요.",
+      "contributors": []
+    }
+  },
+  {
+    "model": "community.comment",
+    "pk": 9001,
+    "fields": {
+      "playlist": 9001,
+      "user": [
+        "community_sample_2"
+      ],
+      "content": "다음 당직 때 들어 볼게요!",
+      "created_at": "2026-12-23T00:00:00Z"
+    }
+  },
+  {
+    "model": "community.comment",
+    "pk": 9002,
+    "fields": {
+      "playlist": 9001,
+      "user": [
+        "community_sample_3"
+      ],
+      "content": "새벽 3시쯤 듣기 좋겠어요.",
+      "created_at": "2026-12-23T00:00:00Z"
+    }
+  },
+  {
+    "model": "community.playlist",
+    "pk": 9002,
+    "fields": {
+      "title": "비 오는 날 책상 앞",
+      "owner": [
+        "community_sample_2"
+      ],
+      "group": null,
+      "mood_text": "비 오는 날 조용히 공부하고 싶어",
+      "mood_tags": [
+        9,
+        14
+      ],
+      "is_public": true,
+      "like_users": [
+        [
+          "community_sample_1"
+        ]
+      ],
+      "created_at": "2026-12-23T00:00:00Z"
+    }
+  },
+  {
+    "model": "community.playlisttrack",
+    "pk": 9006,
+    "fields": {
+      "playlist": 9002,
+      "track": 2596,
+      "order": 1,
+      "reason": "부드럽게 반복되는 피아노가 집중을 도와줘요.",
+      "contributors": []
+    }
+  },
+  {
+    "model": "community.playlisttrack",
+    "pk": 9007,
+    "fields": {
+      "playlist": 9002,
+      "track": 1849,
+      "order": 2,
+      "reason": "차분히 쌓이는 선율이 몰입하기 좋아요.",
+      "contributors": []
+    }
+  },
+  {
+    "model": "community.playlisttrack",
+    "pk": 9008,
+    "fields": {
+      "playlist": 9002,
+      "track": 1059,
+      "order": 3,
+      "reason": "잠깐 쉬어 갈 때 어울리는 곡이에요.",
+      "contributors": []
+    }
+  },
+  {
+    "model": "community.comment",
+    "pk": 9003,
+    "fields": {
+      "playlist": 9002,
+      "user": [
+        "community_sample_1"
+      ],
+      "content": "피아노 곡이 많아서 좋아요.",
+      "created_at": "2026-12-23T00:00:00Z"
+    }
+  },
+  {
+    "model": "community.playlist",
+    "pk": 9003,
+    "fields": {
+      "title": "졌지만 다시 일어나기",
+      "owner": [
+        "community_sample_3"
+      ],
+      "group": null,
+      "mood_text": "응원하는 팀이 졌는데 기운 나는 노래",
+      "mood_tags": [
+        17,
+        2
+      ],
+      "is_public": true,
+      "like_users": [
+        [
+          "community_sample_1"
+        ],
+        [
+          "community_sample_2"
+        ]
+      ],
+      "created_at": "2026-12-23T00:00:00Z"
+    }
+  },
+  {
+    "model": "community.playlisttrack",
+    "pk": 9009,
+    "fields": {
+      "playlist": 9003,
+      "track": 205,
+      "order": 1,
+      "reason": "그래도 아직 서 있다고 말해 주는 곡이에요.",
+      "contributors": []
+    }
+  },
+  {
+    "model": "community.playlisttrack",
+    "pk": 9010,
+    "fields": {
+      "playlist": 9003,
+      "track": 992,
+      "order": 2,
+      "reason": "다음 경기를 위한 투지를 채워 줘요.",
+      "contributors": []
+    }
+  },
+  {
+    "model": "community.playlisttrack",
+    "pk": 9011,
+    "fields": {
+      "playlist": 9003,
+      "track": 265,
+      "order": 3,
+      "reason": "희망을 놓지 말자는 마음에 어울려요.",
+      "contributors": []
+    }
+  },
+  {
+    "model": "community.playlisttrack",
+    "pk": 9012,
+    "fields": {
+      "playlist": 9003,
+      "track": 588,
+      "order": 4,
+      "reason": "언젠가 이길 날을 떠올리게 해요.",
+      "contributors": []
+    }
+  },
+  {
+    "model": "community.playlisttrack",
+    "pk": 9013,
+    "fields": {
+      "playlist": 9003,
+      "track": 930,
+      "order": 5,
+      "reason": "기분을 끌어올리며 마무리하기 좋아요.",
+      "contributors": []
+    }
+  },
+  {
+    "model": "community.comment",
+    "pk": 9004,
+    "fields": {
+      "playlist": 9003,
+      "user": [
+        "community_sample_2"
+      ],
+      "content": "다음 경기는 이길 거예요!",
+      "created_at": "2026-12-23T00:00:00Z"
+    }
+  }
+]

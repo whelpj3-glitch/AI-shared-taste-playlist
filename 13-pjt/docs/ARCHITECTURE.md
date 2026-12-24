@@ -24,8 +24,8 @@ erDiagram
 
 
 Playlist·PlaylistTrack·Comment는 community(양우진), AILog는 recommendations(정진혁) 소유입니다.
-Track의 수치·URL·melon_id는 미확보 상태를 허용합니다. 멤버 중복, 씨드 중복, 목록 순서 중복은 DB 제약이 있습니다.
-그룹 정원6명·씨드3~5개는 API/service가 transaction으로 보장해야 하며 현재 저장 로직은 TODO입니다.
+Track의 수치·URL·source·external_id는 미확보 상태를 허용합니다. 멤버 중복, 씨드 중복, 목록 순서·곡 중복, 같은 출처의 곡 중복(source+external_id)은 DB 제약이 있습니다.
+그룹 정원6명·씨드1~5개는 API/service가 transaction으로 보장해야 하며 현재 저장 로직은 TODO입니다.
 
 ## 그룹 읽기 계약 (양우진 → 정진혁)
 
@@ -35,14 +35,14 @@ Track의 수치·URL·melon_id는 미확보 상태를 허용합니다. 멤버 �
 {"group_id":1,"members":[{"user_id":1,"nickname":"A","favorite_genres":["R&B"],"track_ids":[1,2,3]}]}
 ```
 
-실제 성공 호출에는 멤버 2~6명, 각 씨드 3개 이상이 필요합니다. 비멤버403, 그룹 없음404, 준비 미완료400.
+실제 성공 호출에는 멤버 2~6명, 각 씨드 1개 이상이 필요합니다. 비멤버403, 그룹 없음404, 준비 미완료400.
 API는 다른 사용자의 user_id/취향을 임의로 입력받지 않습니다. 그룹 참여한 사용자만 이 경계를 통과합니다.
 
 ## 추천 저장 계약 (정진혁 → 양우진)
 
 `community.services.save_recommendation(owner, group_id, title, mood_text, tag_ids, entries)`는 keyword-only 인자를 받습니다.
 entries는 `[{track_id, reason, contributors:[user_id]}]`. 전달 순서대로 order 1부터 저장하며 transaction으로 묶입니다.
-호출자가 준비된 그룹, 허용 태그·곡·기여자,20곡을 검증한 뒤 호출합니다. 프론트는 이 내부 함수를 직접 부르지 않습니다.
+호출자가 준비된 그룹, 허용 태그·곡·기여자, 최대 20곡을 검증한 뒤 호출합니다. 프론트는 이 내부 함수를 직접 부르지 않습니다.
 
 ## 컴포넌트 계약
 

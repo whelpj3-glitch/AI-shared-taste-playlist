@@ -18,7 +18,8 @@ class PlaylistTrack(models.Model):
     contributors = models.JSONField(default=list)
     class Meta:
         ordering = ['order']
-        constraints = [models.UniqueConstraint(fields=['playlist','order'], name='unique_playlist_order')]
+        constraints = [models.UniqueConstraint(fields=['playlist','order'], name='unique_playlist_order'),
+                       models.UniqueConstraint(fields=['playlist','track'], name='unique_playlist_track')]
 class Comment(models.Model):
     playlist = models.ForeignKey(Playlist, on_delete=models.CASCADE, related_name='comments')
     user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE)

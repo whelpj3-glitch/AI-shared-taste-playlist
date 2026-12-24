@@ -1,21 +1,64 @@
 <script setup>
-import { ref } from 'vue'
-import { useRouter } from 'vue-router'
+import { computed, ref, watch, watchEffect } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
 import { useAccountsStore } from './stores/accounts'
+import { useDesignStore } from './design/store'
+import { pageOf } from './design/options'
+import DesignPicker from './design/DesignPicker.vue'
+import CassetteDeck from './components/music/CassetteDeck.vue'
+import { usePlayerStore } from './stores/player'
 import { errorMessage } from './api/http'
-const accounts = useAccountsStore(), router = useRouter(), error = ref('')
-async function logout() { try { await accounts.logout(); router.push('/') } catch(e) { error.value = errorMessage(e) } }
+const accounts = useAccountsStore(), design = useDesignStore(), player = usePlayerStore(), route = useRoute(), router = useRouter(), error = ref('')
+const page = computed(() => pageOf(route.name))
+const isHome = computed(() => route.name === 'home')
+const loggingOut = ref(false)
+watch([() => accounts.key, () => accounts.me?.id], ([key]) => {
+  design.useAccount(key, accounts.me)
+}, { immediate: true, flush: 'sync' })
+watch(() => accounts.key, key => {
+  if (!key && !loggingOut.value) {
+    player.stop()
+    if (route.meta.requiresAuth) router.replace({ name: 'login', query: { redirect: route.fullPath } })
+  }
+})
+// 색감은 배경과 상단 메뉴까지 바뀌도록 <html>에 적용
+watchEffect(() => {
+  const theme = design.theme
+  document.documentElement.dataset.theme = theme.id
+  document.documentElement.dataset.bsTheme = theme.dark ? 'dark' : 'light'
+})
+async function logout() {
+  if (loggingOut.value) return
+  loggingOut.value = true
+  error.value = ''
+  try {
+    await accounts.logout()
+    player.stop()
+    await router.push('/')
+  } catch (e) {
+    error.value = errorMessage(e)
+  } finally {
+    loggingOut.value = false
+  }
+}
 </script>
 <template>
-  <header class="navbar bg-white border-bottom"><nav class="container gap-3" aria-label="주 메뉴">
-    <RouterLink class="navbar-brand" to="/">Mood Together</RouterLink>
-    <div class="d-flex gap-3 align-items-center"><RouterLink to="/playlists">공유 플레이리스트</RouterLink><RouterLink to="/me">마이페이지</RouterLink>
-      <button v-if="accounts.key" class="btn btn-outline-secondary btn-sm" @click="logout">로그아웃</button><RouterLink v-else to="/login">로그인</RouterLink>
-    </div>
-  </nav></header>
-  <main class="container py-5">
-    <p class="text-secondary">AI 기반 취향·분위기 맞춤 플레이리스트 추천 서비스</p>
-    <p class="alert alert-info">협업용 스켈레톤입니다. 회원·설문·곡 검색은 연결되어 있으며, 그룹·추천·커뮤니티 로직은 담당자가 구현할 자리입니다.</p>
-    <p v-if="error" class="alert alert-danger" role="alert">{{ error }}</p><RouterView />
+  <header v-if="!isHome" class="site-header"><div class="container">
+    <RouterLink class="brand" to="/">Mood Together</RouterLink>
+    <nav class="site-nav" aria-label="주 메뉴">
+      <RouterLink to="/">홈</RouterLink><RouterLink to="/solo">노래 추천받기</RouterLink>
+      <RouterLink to="/playlists">둘러보기</RouterLink><RouterLink to="/me">마이</RouterLink>
+    </nav>
+    <button v-if="accounts.key" class="btn btn-outline-secondary btn-sm" :disabled="loggingOut" @click="logout">로그아웃</button>
+    <RouterLink v-else class="btn btn-outline-secondary btn-sm" to="/login">로그인</RouterLink>
+  </div></header>
+  <main class="container">
+    <p v-if="!isHome && error" class="alert alert-danger" role="alert">{{ error }}</p>
+    <p v-if="!isHome && design.saveError" class="alert alert-danger" role="alert">{{ design.saveError }}</p>
+    <RouterView v-slot="{ Component }">
+      <div :key="route.name" class="page" :data-page="page" :data-layout="design.layout(page).id"><component :is="Component" /></div>
+    </RouterView>
   </main>
+  <CassetteDeck />
+  <DesignPicker v-if="!isHome" :page="page" />
 </template>

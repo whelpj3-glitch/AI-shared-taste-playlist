@@ -9,6 +9,13 @@
   "auth_response": {
     "key": "example-not-a-real-token"
   },
+  "solo_shared_request": {
+    "people": [
+      {"track_ids": [1, 2, 3]},
+      {"name": "친구 1", "track_ids": [1, 4, 5]}
+    ],
+    "tags": ["차분"]
+  },
   "group_response": {
     "id": 1,
     "name": "함께 듣기",
@@ -25,14 +32,18 @@
             "album": "Skeleton Demo",
             "genre": "pop",
             "cover_url": "",
+            "genius_url": "",
             "preview_url": "",
+            "audio_url": "",
             "youtube_id": "",
             "tags": [
               "차분"
             ],
             "energy": null,
             "valence": null,
-            "tempo": null
+            "tempo": null,
+            "source": "",
+            "license": ""
           },
           {
             "id": 2,
@@ -41,14 +52,18 @@
             "album": "Skeleton Demo",
             "genre": "pop",
             "cover_url": "",
+            "genius_url": "",
             "preview_url": "",
+            "audio_url": "",
             "youtube_id": "",
             "tags": [
               "차분"
             ],
             "energy": null,
             "valence": null,
-            "tempo": null
+            "tempo": null,
+            "source": "",
+            "license": ""
           },
           {
             "id": 3,
@@ -57,14 +72,18 @@
             "album": "Skeleton Demo",
             "genre": "pop",
             "cover_url": "",
+            "genius_url": "",
             "preview_url": "",
+            "audio_url": "",
             "youtube_id": "",
             "tags": [
               "차분"
             ],
             "energy": null,
             "valence": null,
-            "tempo": null
+            "tempo": null,
+            "source": "",
+            "license": ""
           }
         ]
       },
@@ -79,14 +98,18 @@
             "album": "Skeleton Demo",
             "genre": "pop",
             "cover_url": "",
+            "genius_url": "",
             "preview_url": "",
+            "audio_url": "",
             "youtube_id": "",
             "tags": [
               "차분"
             ],
             "energy": null,
             "valence": null,
-            "tempo": null
+            "tempo": null,
+            "source": "",
+            "license": ""
           },
           {
             "id": 5,
@@ -95,14 +118,18 @@
             "album": "Skeleton Demo",
             "genre": "pop",
             "cover_url": "",
+            "genius_url": "",
             "preview_url": "",
+            "audio_url": "",
             "youtube_id": "",
             "tags": [
               "차분"
             ],
             "energy": null,
             "valence": null,
-            "tempo": null
+            "tempo": null,
+            "source": "",
+            "license": ""
           },
           {
             "id": 6,
@@ -111,14 +138,18 @@
             "album": "Skeleton Demo",
             "genre": "pop",
             "cover_url": "",
+            "genius_url": "",
             "preview_url": "",
+            "audio_url": "",
             "youtube_id": "",
             "tags": [
               "차분"
             ],
             "energy": null,
             "valence": null,
-            "tempo": null
+            "tempo": null,
+            "source": "",
+            "license": ""
           }
         ]
       }
@@ -157,14 +188,18 @@
           "album": "Skeleton Demo",
           "genre": "pop",
           "cover_url": "",
+          "genius_url": "",
           "preview_url": "",
+          "audio_url": "",
           "youtube_id": "",
           "tags": [
             "차분"
           ],
           "energy": null,
           "valence": null,
-          "tempo": null
+          "tempo": null,
+          "source": "",
+          "license": ""
         },
         "reason": "데모: 분위기와 취향을 반영할 자리",
         "contributors": [
@@ -179,14 +214,18 @@
           "album": "Skeleton Demo",
           "genre": "pop",
           "cover_url": "",
+          "genius_url": "",
           "preview_url": "",
+          "audio_url": "",
           "youtube_id": "",
           "tags": [
             "차분"
           ],
           "energy": null,
           "valence": null,
-          "tempo": null
+          "tempo": null,
+          "source": "",
+          "license": ""
         },
         "reason": "데모: 분위기와 취향을 반영할 자리",
         "contributors": [
@@ -201,14 +240,18 @@
           "album": "Skeleton Demo",
           "genre": "pop",
           "cover_url": "",
+          "genius_url": "",
           "preview_url": "",
+          "audio_url": "",
           "youtube_id": "",
           "tags": [
             "차분"
           ],
           "energy": null,
           "valence": null,
-          "tempo": null
+          "tempo": null,
+          "source": "",
+          "license": ""
         },
         "reason": "데모: 분위기와 취향을 반영할 자리",
         "contributors": [
@@ -223,14 +266,18 @@
           "album": "Skeleton Demo",
           "genre": "pop",
           "cover_url": "",
+          "genius_url": "",
           "preview_url": "",
+          "audio_url": "",
           "youtube_id": "",
           "tags": [
             "차분"
           ],
           "energy": null,
           "valence": null,
-          "tempo": null
+          "tempo": null,
+          "source": "",
+          "license": ""
         },
         "reason": "데모: 분위기와 취향을 반영할 자리",
         "contributors": [
@@ -245,14 +292,18 @@
           "album": "Skeleton Demo",
           "genre": "pop",
           "cover_url": "",
+          "genius_url": "",
           "preview_url": "",
+          "audio_url": "",
           "youtube_id": "",
           "tags": [
             "차분"
           ],
           "energy": null,
           "valence": null,
-          "tempo": null
+          "tempo": null,
+          "source": "",
+          "license": ""
         },
         "reason": "데모: 분위기와 취향을 반영할 자리",
         "contributors": [
@@ -267,14 +318,18 @@
           "album": "Skeleton Demo",
           "genre": "pop",
           "cover_url": "",
+          "genius_url": "",
           "preview_url": "",
+          "audio_url": "",
           "youtube_id": "",
           "tags": [
             "차분"
           ],
           "energy": null,
           "valence": null,
-          "tempo": null
+          "tempo": null,
+          "source": "",
+          "license": ""
         },
         "reason": "데모: 분위기와 취향을 반영할 자리",
         "contributors": [
@@ -289,14 +344,18 @@
           "album": "Skeleton Demo",
           "genre": "pop",
           "cover_url": "",
+          "genius_url": "",
           "preview_url": "",
+          "audio_url": "",
           "youtube_id": "",
           "tags": [
             "차분"
           ],
           "energy": null,
           "valence": null,
-          "tempo": null
+          "tempo": null,
+          "source": "",
+          "license": ""
         },
         "reason": "데모: 분위기와 취향을 반영할 자리",
         "contributors": [
@@ -311,14 +370,18 @@
           "album": "Skeleton Demo",
           "genre": "pop",
           "cover_url": "",
+          "genius_url": "",
           "preview_url": "",
+          "audio_url": "",
           "youtube_id": "",
           "tags": [
             "차분"
           ],
           "energy": null,
           "valence": null,
-          "tempo": null
+          "tempo": null,
+          "source": "",
+          "license": ""
         },
         "reason": "데모: 분위기와 취향을 반영할 자리",
         "contributors": [
@@ -333,14 +396,18 @@
           "album": "Skeleton Demo",
           "genre": "pop",
           "cover_url": "",
+          "genius_url": "",
           "preview_url": "",
+          "audio_url": "",
           "youtube_id": "",
           "tags": [
             "차분"
           ],
           "energy": null,
           "valence": null,
-          "tempo": null
+          "tempo": null,
+          "source": "",
+          "license": ""
         },
         "reason": "데모: 분위기와 취향을 반영할 자리",
         "contributors": [
@@ -355,14 +422,18 @@
           "album": "Skeleton Demo",
           "genre": "pop",
           "cover_url": "",
+          "genius_url": "",
           "preview_url": "",
+          "audio_url": "",
           "youtube_id": "",
           "tags": [
             "차분"
           ],
           "energy": null,
           "valence": null,
-          "tempo": null
+          "tempo": null,
+          "source": "",
+          "license": ""
         },
         "reason": "데모: 분위기와 취향을 반영할 자리",
         "contributors": [
@@ -377,14 +448,18 @@
           "album": "Skeleton Demo",
           "genre": "pop",
           "cover_url": "",
+          "genius_url": "",
           "preview_url": "",
+          "audio_url": "",
           "youtube_id": "",
           "tags": [
             "차분"
           ],
           "energy": null,
           "valence": null,
-          "tempo": null
+          "tempo": null,
+          "source": "",
+          "license": ""
         },
         "reason": "데모: 분위기와 취향을 반영할 자리",
         "contributors": [
@@ -399,14 +474,18 @@
           "album": "Skeleton Demo",
           "genre": "pop",
           "cover_url": "",
+          "genius_url": "",
           "preview_url": "",
+          "audio_url": "",
           "youtube_id": "",
           "tags": [
             "차분"
           ],
           "energy": null,
           "valence": null,
-          "tempo": null
+          "tempo": null,
+          "source": "",
+          "license": ""
         },
         "reason": "데모: 분위기와 취향을 반영할 자리",
         "contributors": [
@@ -421,14 +500,18 @@
           "album": "Skeleton Demo",
           "genre": "pop",
           "cover_url": "",
+          "genius_url": "",
           "preview_url": "",
+          "audio_url": "",
           "youtube_id": "",
           "tags": [
             "차분"
           ],
           "energy": null,
           "valence": null,
-          "tempo": null
+          "tempo": null,
+          "source": "",
+          "license": ""
         },
         "reason": "데모: 분위기와 취향을 반영할 자리",
         "contributors": [
@@ -443,14 +526,18 @@
           "album": "Skeleton Demo",
           "genre": "pop",
           "cover_url": "",
+          "genius_url": "",
           "preview_url": "",
+          "audio_url": "",
           "youtube_id": "",
           "tags": [
             "차분"
           ],
           "energy": null,
           "valence": null,
-          "tempo": null
+          "tempo": null,
+          "source": "",
+          "license": ""
         },
         "reason": "데모: 분위기와 취향을 반영할 자리",
         "contributors": [
@@ -465,14 +552,18 @@
           "album": "Skeleton Demo",
           "genre": "pop",
           "cover_url": "",
+          "genius_url": "",
           "preview_url": "",
+          "audio_url": "",
           "youtube_id": "",
           "tags": [
             "차분"
           ],
           "energy": null,
           "valence": null,
-          "tempo": null
+          "tempo": null,
+          "source": "",
+          "license": ""
         },
         "reason": "데모: 분위기와 취향을 반영할 자리",
         "contributors": [
@@ -487,14 +578,18 @@
           "album": "Skeleton Demo",
           "genre": "pop",
           "cover_url": "",
+          "genius_url": "",
           "preview_url": "",
+          "audio_url": "",
           "youtube_id": "",
           "tags": [
             "차분"
           ],
           "energy": null,
           "valence": null,
-          "tempo": null
+          "tempo": null,
+          "source": "",
+          "license": ""
         },
         "reason": "데모: 분위기와 취향을 반영할 자리",
         "contributors": [
@@ -509,14 +604,18 @@
           "album": "Skeleton Demo",
           "genre": "pop",
           "cover_url": "",
+          "genius_url": "",
           "preview_url": "",
+          "audio_url": "",
           "youtube_id": "",
           "tags": [
             "차분"
           ],
           "energy": null,
           "valence": null,
-          "tempo": null
+          "tempo": null,
+          "source": "",
+          "license": ""
         },
         "reason": "데모: 분위기와 취향을 반영할 자리",
         "contributors": [
@@ -531,14 +630,18 @@
           "album": "Skeleton Demo",
           "genre": "pop",
           "cover_url": "",
+          "genius_url": "",
           "preview_url": "",
+          "audio_url": "",
           "youtube_id": "",
           "tags": [
             "차분"
           ],
           "energy": null,
           "valence": null,
-          "tempo": null
+          "tempo": null,
+          "source": "",
+          "license": ""
         },
         "reason": "데모: 분위기와 취향을 반영할 자리",
         "contributors": [
@@ -553,14 +656,18 @@
           "album": "Skeleton Demo",
           "genre": "pop",
           "cover_url": "",
+          "genius_url": "",
           "preview_url": "",
+          "audio_url": "",
           "youtube_id": "",
           "tags": [
             "차분"
           ],
           "energy": null,
           "valence": null,
-          "tempo": null
+          "tempo": null,
+          "source": "",
+          "license": ""
         },
         "reason": "데모: 분위기와 취향을 반영할 자리",
         "contributors": [
@@ -575,14 +682,18 @@
           "album": "Skeleton Demo",
           "genre": "pop",
           "cover_url": "",
+          "genius_url": "",
           "preview_url": "",
+          "audio_url": "",
           "youtube_id": "",
           "tags": [
             "차분"
           ],
           "energy": null,
           "valence": null,
-          "tempo": null
+          "tempo": null,
+          "source": "",
+          "license": ""
         },
         "reason": "데모: 분위기와 취향을 반영할 자리",
         "contributors": [

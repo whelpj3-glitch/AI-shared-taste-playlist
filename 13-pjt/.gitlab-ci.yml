@@ -1,0 +1,25 @@
+# 연결된 러너가 없어 push할 때는 실행하지 않습니다.
+# 러너를 연결한 뒤 GitLab의 Build > Pipelines > New pipeline에서 직접 실행합니다.
+workflow:
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "web"
+
+stages: [verify]
+
+backend:
+  stage: verify
+  image: python:3.11-slim
+  script:
+    - pip install -r backend/requirements.lock.txt
+    - cd backend
+    - python manage.py check
+    - python manage.py makemigrations --check --dry-run
+    - python manage.py test
+
+frontend:
+  stage: verify
+  image: node:22
+  script:
+    - cd frontend
+    - npm ci
+    - npm run build

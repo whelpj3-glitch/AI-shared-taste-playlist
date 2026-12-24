@@ -6,13 +6,19 @@ const router = createRouter({ history: createWebHistory(), routes: [
   { path: '/', name: 'home', component: () => import('../views/HomeView.vue') },
   { path: '/login', name: 'login', component: () => import('../views/LogInView.vue') },
   { path: '/signup', name: 'signup', component: () => import('../views/SignUpView.vue') },
+  { path: '/solo', name: 'solo', component: () => import('../views/SoloRecommendView.vue'), meta: { requiresAuth: true } },
   { path: '/groups/:id', name: 'group', component: () => import('../views/GroupRoomView.vue'), meta: { requiresAuth: true } },
   { path: '/playlists', name: 'playlists', component: () => import('../views/PlaylistListView.vue') },
   { path: '/playlists/:id', name: 'playlist', component: () => import('../views/PlaylistDetailView.vue') },
   { path: '/me', name: 'me', component: () => import('../views/MyPageView.vue'), meta: { requiresAuth: true } },
   { path: '/:pathMatch(.*)*', redirect: '/' },
 ] })
-router.beforeEach(to => {
-  if (to.meta.requiresAuth && !useAccountsStore(pinia).key) return { name: 'login', query: { redirect: to.fullPath } }
+router.beforeEach(async to => {
+  const accounts = useAccountsStore(pinia)
+  await accounts.restore()
+  const invite = to.name === 'home' && typeof to.query.invite === 'string' && to.query.invite.trim() && to.query.invite.length <= 32
+  if ((to.meta.requiresAuth || invite) && !accounts.key) {
+    return { name: 'login', query: { redirect: to.fullPath } }
+  }
 })
 export default router

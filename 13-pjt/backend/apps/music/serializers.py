@@ -5,7 +5,7 @@ class TrackSerializer(serializers.ModelSerializer):
     tags = serializers.SlugRelatedField(many=True, read_only=True, slug_field='name')
     class Meta:
         model = Track
-        fields = ['id','title','artist','album','genre','cover_url','preview_url','youtube_id','tags','energy','valence','tempo']
+        fields = ['id','title','artist','album','genre','cover_url','genius_url','preview_url','audio_url','youtube_id','tags','energy','valence','tempo','source','license']
 class TagSerializer(serializers.ModelSerializer):
     class Meta:
         model = Tag

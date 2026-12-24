@@ -14,41 +14,72 @@
 | 5 화면 설계 | 6개 화면군(로그인·가입 분리 7개 View), 입력/결과 한 페이지 | 라우트·빈/로딩/오류 상태 |
 | 6 API·보안 | API.md, contracts, Token, .env, CORS | 인증·검증 경계, 기능별 TODO |
 | 7 작업·일정 | 기능별 F번호, 선행 관계, 고정 파일 소유표 | D1~D14 일정 참고 |
-| 심화 AI | mood/reason 프롬프트와 AILog | 실제 GMS 연결 전 |
+| 심화 AI | mood/reason 프롬프트와 AILog | 노래 추천(`/solo`)과 그룹 추천에 GMS 연결 |
 
 ## 기능 추적
 
 | 번호 | 담당 | 작업 자리 | 상태 |
 | --- | --- | --- | --- |
 | F01 회원 | 양우진 | accounts, AuthForm, accounts store | 가입·로그인·로그아웃 동작 |
-| F02 설문 | 양우진 | User.favorite_genres, MeView, MyPageView | 1~3개 저장 동작 |
-| F03 곡 검색 | 정진혁 | music, TrackSearch·TrackCard | q 필수, 20개 페이지네이션 동작 |
-| F04 그룹 | 양우진 | groups/views, HomeView·GroupRoomView | 생성·참여·상세 501 TODO |
-| F05 씨드 3~5곡 | 양우진 | SeedTrack, SeedSerializer, GroupRoomView | 입력/멤버십 경계, 저장 501 TODO |
-| F06 분위기 | 정진혁 | RecommendationInputSerializer, RecommendPanel, prompts | 100자/태그 최대3 검증, 해석 TODO |
-| F07 추천20곡 | 정진혁 | recommendations/services | 멤버 준비 조건 검증, 알고리즘·저장 501 TODO |
-| F08 이유·기여자 | 정진혁 | PlaylistTrack.reason/contributors, prompts | 필드·응답 계약, 생성 TODO |
-| F09 미리듣기 | 정진혁 | TrackCard, preview_url/youtube_id | URL 있으면 재생, 외부 조회 TODO |
-| F10 공유 | 양우진 | community, PlaylistList·Detail | 공개/소유자 접근 경계, 응답·공개 501 TODO |
-| F11 댓글·좋아요 | 양우진 | Comment, Playlist.like_users, community components | 인증 경계, 저장/토글 501 TODO |
+| F02 설문 | 양우진 | User.favorite_genres, MeView, MyPageView | 곡 장르 목록에서 1~3개 선택·저장 동작 |
+| F03 곡 검색 | 정진혁 | music, TrackSearch·TrackCard | q 필수, 20개 페이지네이션, 정확도·인기순 정렬, 실제 61,112곡 |
+| F04 그룹 | 양우진 | groups/views, HomeView·GroupRoomView | 생성, 초대 코드·링크 참여, 상세, 삭제 동작 |
+| F05 씨드 1~5곡 | 양우진 | SeedTrack, SeedSerializer, GroupRoomView | 멤버별 1~5곡 저장 동작 |
+| F06 분위기 | 정진혁 | recommendations/ai·prompts, MoodFields | 노래 추천과 그룹 추천에서 GMS 해석, 실패 시 단어 규칙. `/solo`는 AI가 상황을 이해해 직접 선곡 |
+| F07 추천20곡 | 정진혁 | recommendations/group·services, SoloRecommendView·RecommendPanel | `/solo` 1~6명 상황 추천 최대 20곡, 그룹 방 2~6명 → 최대 20곡 저장 |
+| F08 이유·기여자 | 정진혁 | PlaylistTrack.reason/contributors, ai·prompts | GMS 이유 생성, 실패 시 기본 문장. 기여자에는 실제 회원만 기록 |
+| F09 미리듣기 | 정진혁 | TrackCard, preview_url/youtube_id | URL 있으면 재생, iTunes·Jamendo 명령 동작, YouTube TODO |
+| F10 공유 | 양우진 | community, PlaylistList·Detail | 목록·상세, 공개 전환, 제목 수정, 삭제 동작 |
+| F11 댓글·좋아요 | 양우진 | Comment, Playlist.like_users, community components | 댓글 작성·본인 댓글 삭제, 좋아요 토글 동작 |
 | F12 피드백 | 정진혁 | 추후 기능 | Could, 모델·API 미등록 |
-| F13 마이페이지 | 양우진 | MyPageView | 내 장르 동작, 내 그룹·목록 탭 TODO |
+| F13 마이페이지 | 양우진 | MyPageView | 내 장르, 내 그룹, 내 플레이리스트 동작 |
 
-## 다음 작업 순서
+## 역할 분담 (12/21 확정)
 
-1. 둘이 skeleton 기준 커밋 공유 → migrate / loaddata demo / 회원가입·검색 동일 결과 확인.
-2. 정진혁: Track·Artist·Tag 확정, 실제 곡 500개 이상(목표 2,000곡) 수집·정제·fixture → 먼저 병합. 데모 20곡은 과제 데이터로 집계하지 않음.
-3. 병렬: 정진혁 F03/F09 곡 검색·미리듣기 / 양우진 F02/F13 회원·설문·마이페이지.
-4. 병렬: 양우진 F04/F05 그룹·씨드 / 정진혁 F06~F08 추천 API·GMS·내부 패널. 그룹 화면은 Panel 자리 등록 완료.
-5. 양우진 F10/F11 공유·댓글·좋아요. 저장 경계는 community service로 고정.
-6. 통합·성능 검증·버그 수정 → README·발표 준비. 원문 D1~D14는 시작일 미정 상대 일정이며 실제 날짜로 임의 확정하지 않음.
+**정진혁: 음악 데이터 + AI 추천**
+1. Kaggle 곡 500개 이상 정제해서 fixture 올리기
+2. 곡에 분위기 태그 붙이기 (`backend/apps/music/moods.py` 기준)
+3. F09 미리듣기 (iTunes, Jamendo, YouTube)
+4. F06 분위기 해석 / 5. F07 추천 20곡 / 6. F08 추천 이유
+- 백엔드: `apps/music`, `apps/recommendations` (추천 API view 포함)
+- 프론트: `components/music`, `components/recommend`, `stores/music.js`, `stores/recommend.js`
+- 키: `JAMENDO_CLIENT_ID`, `YOUTUBE_API_KEY`, `GMS_*`
+
+**양우진: 그룹 + 커뮤니티 + 화면**
+1. F04 그룹 생성·참여·상세 / 2. F05 씨드곡 1~5개 저장
+3. F10 플레이리스트 공유 / 4. F11 댓글·좋아요 / 5. F13 마이페이지
+6. 커뮤니티 샘플 데이터 (fixture)
+- 백엔드: `apps/accounts`, `apps/groups`, `apps/community`
+- 프론트: `views` 전체(추천 화면은 RecommendPanel을 import만), `components/accounts`, `components/community`, `stores/accounts.js`, `stores/groups.js`, `stores/community.js`
+- 키: 없음
+
+**같이**
+- 시작 전: chore/data-sources 병합 ✅ → chore/kickoff 병합 → pull → migrate → loaddata demo
+- 분위기 태그 18개 확정 ✅ (아래)
+- 마지막: 통합 테스트, ERD 수정, README, 발표자료
+
+**규칙**
+- 자기 담당 폴더만 수정 (경로 표는 COLLABORATION.md)
+- 공통 파일(config, router, requirements, package.json, 문서, tests)은 먼저 말하고 한 명만 수정
+- 기능 하나 끝날 때마다 MR 올리고 병합
+
+## 분위기 태그 (18개 확정)
+
+정의 위치: `backend/apps/music/moods.py`. `migrate` 하면 `music/migrations/0003_seed_mood_tags.py`가 DB에 자동 생성하고, 화면은 `GET /api/v1/tags/`로 읽습니다.
+
+| 수치 규칙으로 자동 부여 (12) | GMS·수동 부여 (6) |
+| --- | --- |
+| 차분, 신남, 잔잔, 감성, 우울, 설렘, 파티, 운동, 집중, 휴식, 드라이브, 산책 | 새벽, 비오는날, 여행, 아침, 위로, 몽환 |
+
+태그를 바꾸려면 moods.py와 새 migration을 함께 추가합니다(0003은 수정 금지).
 
 ## 실제 AI·데이터 구현 시
 
-- 데이터셋+API 혼합: 원문 후보는 멜론/Kaggle, 커버·미리듣기 iTunes, 태그 Last.fm, 영상 YouTube. 실제 라이선스/호출 제한/매칭 건수는 아직 검증하지 않았습니다.
+- 데이터 출처 확정: Kaggle(기본 곡), iTunes(커버·미리듣기, 키 없음), Jamendo(전체 듣기·라이선스), YouTube(영상). 이 밖의 출처는 사용하지 않습니다.
+- 분위기 태그: 위 18개로 확정. energy·valence·tempo 수치 규칙(`moods.match_tags`)으로 부여하고, 규칙이 없는 태그와 수치가 없는 곡만 GMS로 분류해 fixture에 저장.
 - AI는 문장→허용 태그·수치 범위, 곡별 이유만 생성. 선곡은 알고리즘이 담당.
-- 후보 최대300, 멤버별 콘텐츠/공동 등장, 평균−0.5×표준편차, 분위기/취향/공동 등장/좋아요 가중치 .4/.4/.1/.1, 최종20곡을 원문 초안대로 TODO에 반영.
-- 멤버별 최소3곡·비율 계산은 평가 데이터로 확인해야 합니다. 지금은 그 품질·10초 성능을 보장하지 않습니다.
+- 그룹 추천(`recommendations/group.py`): 멤버가 돌아가며 한 곡씩 고르는 방식(6명이어도 각자 3곡 이상). 분위기 .35 / 취향 .65, 취향 중 차례 멤버 .8, 같은 장르·인기 가산점. 좋아요와 공동 등장은 사용하지 않음.
+- 비율은 실제 61,112곡으로 취향이 다른 그룹을 비교해 정함. 사용자 평가는 아직 하지 않음.
 - AI 실패 시 태그 기반 기본 추천과 fallback=true. 없는 곡/태그/멤버를 AI 응답에서 허용하지 않음.
-- GMS 모델명·주소는 실제 사용 가능 여부 확인 후 환경 변수로 주입. 키 없이 외부 호출하지 않음.
+- GMS는 OpenAI Responses 형식(`{GMS_BASE_URL}/responses`)으로 호출(12/22 실제 응답 확인). 모델명·주소는 환경 변수로 주입하고 키가 없으면 호출하지 않음.
 - AILog 입력은 개인정보 최소화, 캐시에는 모델/프롬프트 버전과 허용 태그를 포함. 보존 기간·캐시 유효기간은 구현 시 합의.

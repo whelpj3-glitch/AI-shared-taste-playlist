@@ -2,8 +2,14 @@ import secrets
 from django.conf import settings
 from django.db import models
 
+INVITE_CODE_LENGTH = 8
+INVITE_CODE_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'
+
+
 def invite_code():
-    return secrets.token_urlsafe(12)
+    return ''.join(secrets.choice(INVITE_CODE_ALPHABET) for _ in range(INVITE_CODE_LENGTH))
+
+
 class Group(models.Model):
     name = models.CharField(max_length=100)
     owner = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='owned_groups')
